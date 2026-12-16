@@ -78,6 +78,22 @@ export async function listProjects(workspaceId: string, claimLegacy = false): Pr
   return out.sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
 }
 
+// ---------- Testproject ----------
+
+const SEED_NAME = 'Road to six figures';
+const SEED_FILE = path.join(path.dirname(ROOT), 'seeded.json');
+
+/**
+ * Maakt het testproject "Road to six figures" eenmalig aan per workspace.
+ * Wordt bijgehouden in data/seeded.json, zodat het niet terugkomt als je het verwijdert.
+ */
+export async function ensureTestProject(workspaceId: string) {
+  const seeded = (await readJsonFile<string[]>(SEED_FILE)) ?? [];
+  if (seeded.includes(workspaceId)) return;
+  await createProject(SEED_NAME, workspaceId);
+  await writeJson(SEED_FILE, [...seeded, workspaceId]);
+}
+
 export async function getProject(id: string) {
   return readJson<Project>(path.join(dir(id), 'project.json'));
 }
