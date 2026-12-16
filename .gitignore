@@ -1,0 +1,15 @@
+node_modules/
+.next/
+out/
+data/
+.env*.local
+.env
+*.tsbuildinfo
+preview.svg
+Claude outputs/
+Powershell command.txt
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.DS_Store
+Thumbs.db

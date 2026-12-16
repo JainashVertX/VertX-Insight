@@ -1,0 +1,35 @@
+{
+  "title": "Klachtafhandeling",
+  "summary": "Een klant dient een klacht in via het webformulier. De klantenservice registreert en beoordeelt de klacht. Eenvoudige klachten worden direct opgelost; complexe klachten gaan naar de vakafdeling. Bij ontevredenheid volgt heroverweging door de teamleider.",
+  "actors": [
+    { "id": "klant", "name": "Klant", "external": true },
+    { "id": "klantenservice", "name": "Klantenservice" },
+    { "id": "vakafdeling", "name": "Vakafdeling" },
+    { "id": "teamleider", "name": "Teamleider" },
+    { "id": "crm", "name": "CRM-systeem" }
+  ],
+  "steps": [
+    { "id": "start", "kind": "start", "label": "Klacht ontvangen", "next": "registreren" },
+    { "id": "registreren", "kind": "task", "label": "Klacht registreren", "actorId": "klantenservice", "next": "ontvangst" },
+    { "id": "ontvangst", "kind": "task", "label": "Ontvangstbevestiging sturen", "actorId": "crm", "next": "complex" },
+    { "id": "complex", "kind": "gateway", "label": "Complexe klacht?", "question": "Is de klacht complex?", "actorId": "klantenservice",
+      "branches": [ { "label": "Nee", "target": "direct-oplossen" }, { "label": "Ja", "target": "doorzetten" } ] },
+    { "id": "direct-oplossen", "kind": "task", "label": "Klacht direct oplossen", "actorId": "klantenservice", "next": "antwoord" },
+    { "id": "doorzetten", "kind": "task", "label": "Doorzetten naar vakafdeling", "actorId": "klantenservice", "next": "onderzoeken" },
+    { "id": "onderzoeken", "kind": "task", "label": "Klacht onderzoeken", "actorId": "vakafdeling", "next": "advies" },
+    { "id": "advies", "kind": "task", "label": "Advies opstellen", "actorId": "vakafdeling", "next": "antwoord" },
+    { "id": "antwoord", "kind": "task", "label": "Antwoord sturen", "actorId": "klantenservice", "next": "tevreden" },
+    { "id": "tevreden", "kind": "gateway", "label": "Klant tevreden?", "actorId": "klant",
+      "branches": [ { "label": "Ja", "target": "afsluiten" }, { "label": "Nee", "target": "heroverwegen" } ] },
+    { "id": "heroverwegen", "kind": "task", "label": "Klacht heroverwegen", "actorId": "teamleider", "next": "herzien" },
+    { "id": "herzien", "kind": "gateway", "label": "Besluit herzien?", "actorId": "teamleider",
+      "branches": [ { "label": "Ja", "target": "onderzoeken" }, { "label": "Nee", "target": "einde-afgewezen" } ] },
+    { "id": "afsluiten", "kind": "task", "label": "Klacht afsluiten", "actorId": "crm", "next": "einde" },
+    { "id": "einde", "kind": "end", "label": "Klacht afgehandeld" },
+    { "id": "einde-afgewezen", "kind": "end", "label": "Klacht definitief afgewezen" }
+  ],
+  "findings": [
+    { "type": "knelpunt", "title": "Handmatig doorzetten", "description": "Doorzetten naar de vakafdeling gebeurt per e-mail.", "stepId": "doorzetten", "impact": "hoog" },
+    { "type": "open_vraag", "title": "Termijn onbekend", "description": "De bron noemt geen reactietermijn voor de vakafdeling.", "stepId": "onderzoeken", "sourceQuote": "zo snel mogelijk" }
+  ]
+}

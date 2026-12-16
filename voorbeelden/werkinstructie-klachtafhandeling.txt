@@ -1,0 +1,13 @@
+Werkinstructie klachtafhandeling (voorbeeld)
+
+1. Klant: Klacht indienen via het webformulier
+2. Klantenservice: Klacht registreren in het CRM
+3. CRM-systeem: Ontvangstbevestiging versturen
+4. Klantenservice: Is de klacht eenvoudig op te lossen?
+5. Klantenservice: Klacht oplossen en antwoord sturen
+6. Klant: Is de klant tevreden?
+7. Teamleider: Klacht heroverwegen
+8. CRM-systeem: Klacht afsluiten
+
+Toelichting: complexe klachten worden per e-mail doorgezet naar de vakafdeling. Die reageert "zo snel mogelijk";
+een vaste termijn is niet afgesproken. Bij ontevredenheid beoordeelt de teamleider de klacht opnieuw.
