@@ -13,6 +13,7 @@ export function ProcesbeheerNav() {
     ['/procesbeheer', 'Proceshuis', path === '/procesbeheer' || path.startsWith('/procesbeheer/p/')],
     ['/procesbeheer/bibliotheek', 'Bibliotheek', path.startsWith('/procesbeheer/bibliotheek')],
     ['/procesbeheer/analyses', editor ? 'Analyses' : 'Handboek', path.startsWith('/procesbeheer/analyses')],
+    ['/procesbeheer/rollen', 'Rollen', path.startsWith('/procesbeheer/rollen')],
     ...(editor
       ? ([
           ['/procesbeheer/activiteit', 'Activiteit', path.startsWith('/procesbeheer/activiteit')],
